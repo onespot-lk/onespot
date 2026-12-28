@@ -1,13 +1,44 @@
 <!DOCTYPE html>
-<html><head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ONE SPOT Packaging Shop</title>
-<style>
-body{margin:0;font-family:Georgia,serif;background:#f7efe3;color:#111}
-.top{background:#111;color:#e8c47a;text-align:center;padding:9px;font-size:13px}
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONE SPOT</title><style>
+body{margin:0;font-family:Georgia;background:#f7efe3}
+.top{background:#111;color:#e8c47a;text-align:center;padding:9px}
 .head{display:flex;justify-content:space-between;padding:14px;background:#fff8ec;position:sticky;top:0}
 .logo{font-size:26px}.logo b{color:#b8862b}
 .cart{background:#111;color:#fff;border:0;border-radius:25px;padding:11px 16px}
 .hero{background:#111;color:#fff;margin:12px;border-radius:18px;padding:30px 22px}
-.hero small{color:#e8c47a;letter-spacing:2px}
-.hero h1{font-size:42px;margin:10px 0}.hero i{color:#e8c47a
+.hero i{color:#e8c47a}.hero h1{font-size:42px}
+.btn{background:#d9a441;padding:12px;border-radius:25px;border:0;font-weight:bold}
+.wa{background:#25D366;color:#fff;padding:12px;border-radius:25px;text-decoration:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+.card{background:#fff;border-radius:16px;padding:16px;text-align:center}
+.icon{font-size:54px;background:#f7efe3;border-radius:12px;padding:16px}
+.price{color:#b8862b;font-weight:bold}
+.add{background:#111;color:#fff;border:0;padding:11px;border-radius:20px;width:100%}
+h2{margin:20px 16px 0}
+#box{display:none;position:fixed;inset:0;background:#0008}
+.panel{background:#fff;margin:40px 14px;border-radius:18px;padding:20px}
+.checkout{background:#25D366;color:#fff;border:0;width:100%;padding:15px;border-radius:25px;font-weight:bold}
+footer{background:#111;color:#ddd;text-align:center;padding:24px}
+</style></head><body>
+<div class="top">Islandwide Delivery • Premium Packaging</div>
+<div class="head"><div class="logo">◇ ONE <b>SPOT</b></div>
+<button class="cart" onclick="openCart()">🛒 <span id="count">0</span></button></div>
+<div class="hero"><small>PREMIUM QUALITY • BULK ORDERS</small>
+<h1>Premium <i>Packaging</i> Solutions</h1>
+<p>Boxes, Bags & Protection for Every Business.</p>
+<button class="btn">Shop Products →</button>
+<a class="wa" href="https://wa.me/94757216616">💬 0757216616</a></div>
+<h2>Shop All</h2><div class="grid" id="grid"></div>
+<footer>◇ ONE SPOT<br>WhatsApp: 0757216616<br>© 2026</footer>
+<div id="box"><div class="panel"><h2>Your Cart</h2>
+<div id="items"></div><p><b id="total"></b></p>
+<button class="checkout" onclick="checkout()">Order on WhatsApp</button>
+<p onclick="box.style.display='none'">Close ✕</p></div></div>
+<script>
+let cart=[],P=[['Corrugated Box','📦',1850],['Luxury Gift Box','🎁',2400],['Bubble Wrap','🫧',3250],['Paper Bags','🛍️',1650],['Tissue Paper','🧻',890],['Clear Tape','⭕',1980],['Polythene Roll','🎞️',2750],['Box File','🗃️',750]];
+P.forEach((p,i)=>grid.innerHTML+=`<div class="card"><div class="icon">${p[1]}</div><p><b>${p[0]}</b></p><p>⭐⭐⭐⭐⭐</p><p class="price">Rs. ${p[2]}</p><button class="add" onclick="add(${i})">Add to Cart</button></div>`);
+function add(i){cart.push(P[i]);count.innerText=cart.length;alert(P[i][0]+' added')}
+function openCart(){box.style.display='block';let t=0;items.innerHTML='';cart.forEach(p=>{t+=p[2];items.innerHTML+=p[1]+' '+p[0]+' - Rs. '+p[2]+'<br>'});total.innerText='Total: Rs. '+t}
+function checkout(){let t=0,m='Hello ONE SPOT, I want to order:\n';cart.forEach(p=>{t+=p[2];m+=p[0]+' Rs.'+p[2]+'\n'});m+='Total Rs.'+t;location.href='https://wa.me/94757216616?text='+encodeURIComponent(m)}
+</script></body></html>
